@@ -1,0 +1,104 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    overflow: hidden;
+    background: transparent;
+}
+#phone {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 360px;
+    height: 720px;
+    border-radius: 50px;
+    color: white;
+    display: none;
+    flex-direction: column;
+    padding: 25px;
+    font-family: 'Segoe UI', sans-serif;
+    z-index: 10000;
+}
+#phone:not(.hidden) { display: flex !important; }
+
+/* Dark/Light Mode */
+body.dark #phone { background: url('images/phone_bg_dark.jpg') center/cover; }
+body.light #phone { background: url('images/phone_bg_light.jpg') center/cover; }
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 16px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.7);
+}
+
+#home-screen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex: 1;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0.9;
+}
+.app:hover { opacity: 1; }
+.app img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+.app span {
+    font-size: 12px;
+    text-align: center;
+    text-shadow: 0 0 4px rgba(0,0,0,0.8);
+}
+
+#notifications {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 280px;
+}
+.notification {
+    background: rgba(0,0,0,0.7);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+#incoming-call {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    display: none;
+}
+#incoming-call:not(.hidden) { display: block !important; }
+#caller-name { font-size: 20px; margin: 10px 0; }
+#answer-btn, #decline-btn {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+#answer-btn { background: #4CAF50; }
+#decline-btn { background: #f44336; }
+
+.hidden { display: none !important; }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smartphone</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body id="body">
+    <div id="phone" class="hidden">
+        <div id="header">
+            <div id="time">12:00</div>
+            <div id="signal">📶</div>
+        </div>
+
+        <div id="home-screen">
+            <div class="app" data-app="messages">
+                <img src="images/icons/messages.png" alt="Messages">
+                <span>Messages</span>
+            </div>
+            <div class="app" data-app="contacts">
+                <img src="images/icons/contacts.png" alt="Contacts">
+                <span>Contacts</span>
+            </div>
+            <div class="app" data-app="calls">
+                <img src="images/icons/calls.png" alt="Appels">
+                <span>Appels</span>
+            </div>
+            <div class="app" data-app="gallery">
+                <img src="images/icons/gallery.png" alt="Galerie">
+                <span>Galerie</span>
+            </div>
+            <div class="app" data-app="gps">
+                <img src="images/icons/gps.png" alt="GPS">
+                <span>GPS</span>
+            </div>
+            <div class="app" data-app="settings">
+                <img src="images/icons/settings.png" alt="Paramètres">
+                <span>Paramètres</span>
+            </div>
+        </div>
+
+        <div id="notifications"></div>
+        <div id="incoming-call" class="hidden">
+            <div>Appel entrant</div>
+            <div id="caller-name">Inconnu</div>
+            <button id="answer-btn">📞</button>
+            <button id="decline-btn">❌</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
